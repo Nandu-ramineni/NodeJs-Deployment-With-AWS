@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Express App</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Production Express App</h1>
+    <p>Containerised with Docker, deployed on <strong>AWS ECS Fargate</strong>.</p>
+    <div class="status">
+      <span class="dot"></span>
+      <span id="status-text">Checking health…</span>
+    </div>
+  </main>
+
+  <script type="module">
+    const el = document.getElementById('status-text');
+    try {
+      const { status, timestamp } = await fetch('/health').then(r => r.json());
+      el.textContent = `${status} · ${new Date(timestamp).toLocaleTimeString()}`;
+    } catch {
+      el.textContent = 'Unreachable';
+    }
+  </script>
+</body>
+</html>

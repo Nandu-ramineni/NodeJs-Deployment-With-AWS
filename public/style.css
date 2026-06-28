@@ -1,0 +1,38 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 2.5rem 3rem;
+  max-width: 480px;
+  text-align: center;
+}
+h1 { font-size: 1.8rem; margin-bottom: 1rem; }
+p  { color: #94a3b8; margin-bottom: 1.5rem; }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: #0f172a;
+  padding: .4rem 1rem;
+  border-radius: 999px;
+  font-size: .85rem;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .3; }
+}
